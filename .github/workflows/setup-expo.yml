@@ -1,0 +1,27 @@
+
+name: Setup Expo App
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Create Expo project
+        run: |
+          npx create-expo-app@latest temp-app --template blank --yes
+          cp -rn temp-app/. .
+          rm -rf temp-app
+      - name: Commit files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add .
+          git commit -m "Add Expo starter files"
+          git push
