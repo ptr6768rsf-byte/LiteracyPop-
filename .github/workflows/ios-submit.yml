@@ -25,5 +25,4 @@ jobs:
       - name: Build and submit iOS production app
         run: eas build --platform ios --profile production --auto-submit --non-interactive
         env:
-          env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
